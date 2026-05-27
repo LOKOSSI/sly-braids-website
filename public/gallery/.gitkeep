@@ -1,0 +1,3 @@
+# Add your gallery photos to this folder.
+# Files should be JPG or WEBP, minimum 800px wide.
+# Then update the gallery array in src/data/business.ts with the filenames.

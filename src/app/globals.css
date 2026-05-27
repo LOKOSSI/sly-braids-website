@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ──────────────────────────────────────────────────────── */
+:root {
+  --color-purple:      #2D1B4E;
+  --color-purple-dark: #1A0F2E;
+  --color-gold:        #C9A84C;
+  --color-gold-pale:   #F5EDD3;
+  --color-cream:       #FAF7F2;
+  --color-ink:         #1A1A2E;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography ─────────────────────────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-playfair), Georgia, serif;
+  line-height: 1.2;
+}
+
+p,
+li,
+a,
+span,
+button {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────────────── */
+@layer components {
+  /* Section padding */
+  .section-padding {
+    @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
+  }
+
+  /* Gold divider line */
+  .gold-divider {
+    @apply w-16 h-1 bg-brand-gold mx-auto my-4 rounded-full;
+  }
+
+  /* Section heading style */
+  .section-heading {
+    @apply text-3xl md:text-4xl lg:text-5xl font-playfair text-brand-purple text-center;
+  }
+
+  /* Gold text accent */
+  .text-gold {
+    @apply text-brand-gold;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-white rounded-2xl shadow-md overflow-hidden transition-shadow duration-300 hover:shadow-xl;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-brand-gold text-brand-purple-dark font-semibold
+           px-6 py-3 rounded-full
+           transition-all duration-300
+           hover:bg-brand-gold-light hover:scale-105
+           focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2
+           active:scale-100;
+  }
+
+  /* Secondary button (outlined) */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           border-2 border-brand-gold text-brand-gold font-semibold
+           px-6 py-3 rounded-full
+           transition-all duration-300
+           hover:bg-brand-gold hover:text-brand-purple-dark hover:scale-105
+           focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2
+           active:scale-100;
+  }
+
+  /* Ghost button (on dark bg) */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           border-2 border-white text-white font-semibold
+           px-6 py-3 rounded-full
+           transition-all duration-300
+           hover:bg-white hover:text-brand-purple-dark hover:scale-105
+           focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2
+           active:scale-100;
+  }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-purple);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* ─── Selection ──────────────────────────────────────────────────────────── */
+::selection {
+  background: var(--color-gold-pale);
+  color: var(--color-purple-dark);
+}
