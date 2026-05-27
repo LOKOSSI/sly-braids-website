@@ -401,7 +401,7 @@ export function formatPrice(service: Service): string {
 /** Returns all unique service categories from the menu */
 export function getServiceCategories(): ServiceCategory[] {
   const cats = (business.services as readonly Service[]).map((s) => s.category);
-  return [...new Set(cats)];
+  return Array.from(new Set(cats));
 }
 
 /** Formats a day's hours for display */
