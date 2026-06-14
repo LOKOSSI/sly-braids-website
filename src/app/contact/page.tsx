@@ -131,6 +131,9 @@ export default function ContactPage() {
               );
             })}
           </ul>
+          <p className="mt-5 text-xs text-gray-500 leading-relaxed border-t border-gray-100 pt-4">
+            {business.hoursNote}
+          </p>
         </div>
 
         {/* Booking card */}

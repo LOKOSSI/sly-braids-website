@@ -85,14 +85,15 @@ export const business = {
 
   // ── Hours ────────────────────────────────────────────────────────────────
   hours: {
-    monday:    { closed: true,  open: "Closed" } as DayHours,
-    tuesday:   { open: "9:00 AM",  close: "7:00 PM" } as DayHours,
-    wednesday: { open: "9:00 AM",  close: "7:00 PM" } as DayHours,
-    thursday:  { open: "9:00 AM",  close: "7:00 PM" } as DayHours,
-    friday:    { open: "9:00 AM",  close: "7:00 PM" } as DayHours,
-    saturday:  { open: "8:00 AM",  close: "7:00 PM" } as DayHours,
-    sunday:    { open: "10:00 AM", close: "5:00 PM" } as DayHours,
+    monday:    { open: "10:00 AM", close: "9:00 PM" } as DayHours,
+    tuesday:   { open: "10:00 AM", close: "9:00 PM" } as DayHours,
+    wednesday: { open: "10:00 AM", close: "9:00 PM" } as DayHours,
+    thursday:  { open: "10:00 AM", close: "9:00 PM" } as DayHours,
+    friday:    { open: "10:00 AM", close: "9:00 PM" } as DayHours,
+    saturday:  { open: "10:00 AM", close: "5:00 PM" } as DayHours,
+    sunday:    { closed: true, open: "Closed" } as DayHours,
   },
+  hoursNote: "Last appointment accepted at 5:00 PM. Early appointments (before 10:00 AM) available for an additional $100.",
 
   // ─── Services ─────────────────────────────────────────────────────────────
   // Price is in USD. priceFrom is minimum; priceTo is maximum (if range applies).

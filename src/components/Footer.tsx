@@ -139,6 +139,9 @@ export default function Footer() {
               );
             })}
           </ul>
+          <p className="mt-4 text-xs text-white/40 leading-relaxed">
+            {business.hoursNote}
+          </p>
         </div>
 
         {/* ── Contact ─────────────────────────────────────────── */}
