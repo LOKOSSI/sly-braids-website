@@ -1,3 +1,4 @@
+import Image from "next/image";
 import BookButton from "@/components/BookButton";
 import { type GalleryImage } from "@/data/business";
 
@@ -24,34 +25,14 @@ function GalleryItem({
   showBookButton: boolean;
 }) {
   return (
-    <article className="break-inside-avoid relative group overflow-hidden rounded-2xl bg-brand-purple-dark shadow-md">
-      {/*
-        Replace this placeholder div with a real <Image> component
-        once you have photos in public/gallery/.
-
-        Example:
-        import Image from "next/image";
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={600}
-          height={800}
-          className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      */}
-      <div
-        className="w-full aspect-[3/4] bg-gradient-to-br from-brand-purple to-brand-purple-light flex items-center justify-center"
-        aria-label={image.alt}
-        role="img"
-      >
-        {/* Placeholder — remove once real images are added */}
-        <div className="text-center px-4">
-          <div className="text-4xl mb-2">✂️</div>
-          <p className="text-white/60 text-sm font-inter">{image.style}</p>
-          <p className="text-white/30 text-xs mt-1">Add photo to</p>
-          <code className="text-white/30 text-xs">public{image.src}</code>
-        </div>
-      </div>
+    <article className="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-md">
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={600}
+        height={800}
+        className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
+      />
 
       {/* Hover overlay */}
       <div className="absolute inset-0 bg-brand-purple-dark/0 group-hover:bg-brand-purple-dark/60 transition-all duration-300 flex flex-col items-center justify-end p-4 gap-3 opacity-0 group-hover:opacity-100">

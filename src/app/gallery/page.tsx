@@ -22,14 +22,6 @@ export default function GalleryPage() {
         </p>
       </section>
 
-      {/* ── Photo Instructions Banner (remove when photos are added) ── */}
-      <div className="bg-amber-50 border-b border-amber-200 py-3 px-4 text-center text-sm text-amber-800">
-        <strong>📸 Owner:</strong> Add your photos to{" "}
-        <code className="bg-amber-100 px-1 rounded">public/gallery/</code>{" "}
-        and update the image paths in{" "}
-        <code className="bg-amber-100 px-1 rounded">src/data/business.ts</code>. Remove this banner when done.
-      </div>
-
       {/* ── Gallery Grid ──────────────────────────────────────── */}
       <section className="max-w-7xl mx-auto section-padding">
         <GalleryGrid images={business.gallery} showBookButton={true} />
