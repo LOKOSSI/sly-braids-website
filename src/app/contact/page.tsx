@@ -160,32 +160,21 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* ── Map placeholder ───────────────────────────────────── */}
+      {/* ── Map ───────────────────────────────────────────────── */}
       <section className="max-w-6xl mx-auto px-4 pb-16">
-        <div className="rounded-2xl overflow-hidden bg-brand-purple-dark h-64 flex items-center justify-center">
-          {/*
-            To embed a real Google Map, replace this block with an <iframe>:
-
-            <iframe
-              src="https://www.google.com/maps/embed?pb=YOUR_EMBED_CODE"
-              width="100%"
-              height="256"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-
-            Get the embed code from:
-            Google Maps → Share → Embed a map → Copy HTML
-          */}
-          <div className="text-center text-white/40">
-            <div className="text-4xl mb-3">🗺️</div>
-            <p className="text-sm">Add Google Maps embed here</p>
-            <p className="text-xs mt-1">
-              Edit <code>src/app/contact/page.tsx</code> and replace this block with your map iframe
-            </p>
-          </div>
+        <div className="rounded-2xl overflow-hidden h-64">
+          <iframe
+            title={`${business.name} location map`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(
+              `${business.address.street}, ${business.address.city}, ${business.address.state} ${business.address.zip}`
+            )}&output=embed`}
+            width="100%"
+            height="256"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </section>
     </>
