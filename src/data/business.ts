@@ -97,11 +97,11 @@ export const business = {
 
   // ── Contact ──────────────────────────────────────────────────────────────
   address: {
-    street: "3030 Edward Dr",
+    street: "3030 Edwards Dr Suite E",
     city: "Conyers",
     state: "GA",
     zip: "30013",
-    googleMapsLink: "https://www.google.com/maps/search/3030+Edward+Dr,+Conyers,+GA+30013",
+    googleMapsLink: "https://www.google.com/maps/search/3030+Edwards+Dr+Suite+E,+Conyers,+GA+30013",
   },
   phone: "(470) 998-9319",
   email: "booking@slybraidsexpert.com",
@@ -112,9 +112,9 @@ export const business = {
 
   // ── Social Media ─────────────────────────────────────────────────────────
   social: {
-    instagram: "",   // ← UPDATE: e.g. "https://instagram.com/slybraids"
-    facebook: "",    // ← UPDATE: e.g. "https://facebook.com/slybraids"
-    tiktok: "",      // ← UPDATE: e.g. "https://tiktok.com/@slybraids"
+    instagram: "https://www.instagram.com/slybraids3/",
+    facebook: "https://www.facebook.com/p/Sly-braids-100064186594778/",
+    tiktok: "https://www.tiktok.com/@slybraids",
   },
 
   // ── Hours ────────────────────────────────────────────────────────────────
