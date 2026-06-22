@@ -57,13 +57,16 @@ export type Testimonial = {
 // "size-table" — price varies by braid size (columns) and length (rows)
 // "simple-table" — price varies by length only
 // "list" — flat list of label + price/price range
+// `tid` / `tids` are Trendit styleDetailId values — used to deep-link
+// straight to that exact style on the Trendit booking page via
+// `?services=<tid>`. See getBookingUrl() below.
 export type PricingSizeTable = {
   id: string;
   title: string;
   note?: string;
   type: "size-table";
   sizes: string[];
-  rows: { length: string; prices: number[] }[];
+  rows: { length: string; prices: number[]; tids: number[] }[];
 };
 
 export type PricingSimpleTable = {
@@ -71,7 +74,7 @@ export type PricingSimpleTable = {
   title: string;
   note?: string;
   type: "simple-table";
-  rows: { length: string; price: number }[];
+  rows: { length: string; price: number; tid: number }[];
 };
 
 export type PricingList = {
@@ -79,7 +82,7 @@ export type PricingList = {
   title: string;
   note?: string;
   type: "list";
-  items: { label: string; price: string }[];
+  items: { label: string; price: string; tid: number }[];
 };
 
 export type PricingCategory = PricingSizeTable | PricingSimpleTable | PricingList;
@@ -217,6 +220,8 @@ export const business = {
   ] as Service[],
 
   // ─── Full Pricing Menu (Services page) ─────────────────────────────────────
+  // `tid`/`tids` map each row/cell to its exact style on the Trendit booking
+  // system, so clicking a price deep-links straight to that specific style.
   pricingMenu: [
     {
       id: "knotless-braids",
@@ -225,10 +230,10 @@ export const business = {
       type: "size-table",
       sizes: ["Medium", "Smedium", "Small"],
       rows: [
-        { length: "Shoulder Length", prices: [200, 230, 260] },
-        { length: "Mid Back",        prices: [220, 250, 280] },
-        { length: "Waist Length",    prices: [250, 280, 310] },
-        { length: "Butt Length",     prices: [300, 310, 360] },
+        { length: "Shoulder Length", prices: [200, 230, 260], tids: [808568, 1363906, 1363902] },
+        { length: "Mid Back",        prices: [220, 250, 280], tids: [477018, 1363904, 477959] },
+        { length: "Waist Length",    prices: [250, 280, 310], tids: [477020, 1363908, 477961] },
+        { length: "Butt Length",     prices: [300, 310, 360], tids: [477022, 1207894, 1363910] },
       ],
     },
     {
@@ -238,11 +243,11 @@ export const business = {
       type: "size-table",
       sizes: ["Medium", "Smedium", "Small"],
       rows: [
-        { length: "Shoulder Length (Light)", prices: [220, 220, 220] },
-        { length: "Shoulder Length (Full)",  prices: [250, 250, 250] },
-        { length: "Mid Back",                prices: [270, 300, 330] },
-        { length: "Waist Length",            prices: [300, 330, 360] },
-        { length: "Butt Length",             prices: [350, 380, 450] },
+        { length: "Shoulder Length (Light)", prices: [220, 220, 220], tids: [1831418, 1831418, 1831418] },
+        { length: "Shoulder Length (Full)",  prices: [250, 250, 250], tids: [1363912, 1363912, 1363912] },
+        { length: "Mid Back",                prices: [270, 300, 330], tids: [477965, 1363914, 554131] },
+        { length: "Waist Length",            prices: [300, 330, 360], tids: [554127, 1363919, 554133] },
+        { length: "Butt Length",             prices: [350, 380, 450], tids: [554129, 1363921, 1183762] },
       ],
     },
     {
@@ -251,9 +256,9 @@ export const business = {
       note: "Hair Included",
       type: "simple-table",
       rows: [
-        { length: "Mid Back",     price: 220 },
-        { length: "Waist Length", price: 250 },
-        { length: "Butt Length",  price: 300 },
+        { length: "Mid Back",     price: 220, tid: 222135 },
+        { length: "Waist Length", price: 250, tid: 554149 },
+        { length: "Butt Length",  price: 300, tid: 554151 },
       ],
     },
     {
@@ -262,9 +267,9 @@ export const business = {
       note: "Hair Included",
       type: "simple-table",
       rows: [
-        { length: "Mid Back",     price: 270 },
-        { length: "Waist Length", price: 350 },
-        { length: "Butt Length",  price: 500 },
+        { length: "Mid Back",     price: 270, tid: 562954 },
+        { length: "Waist Length", price: 350, tid: 562956 },
+        { length: "Butt Length",  price: 500, tid: 562958 },
       ],
     },
     {
@@ -272,14 +277,14 @@ export const business = {
       title: "Twist Styles",
       type: "list",
       items: [
-        { label: "Senegalese Twist (Mid Back)",     price: "$250" },
-        { label: "Senegalese Twist (Waist Length)", price: "$300" },
-        { label: "Senegalese Twist (Butt Length)",  price: "$350" },
-        { label: "Passion Twist / Spring Twist",    price: "$250 – $350" },
-        { label: "Knotless Twist",                  price: "$250 – $600" },
-        { label: "Kinky Twist",                      price: "$250 – $450" },
-        { label: "Natural Hair Twist",               price: "$120 – $220" },
-        { label: "2 Strand Twist",                   price: "$100 – $200" },
+        { label: "Senegalese Twist (Mid Back)",     price: "$250",         tid: 222432 },
+        { label: "Senegalese Twist (Waist Length)", price: "$300",         tid: 554139 },
+        { label: "Senegalese Twist (Butt Length)",  price: "$350",         tid: 554141 },
+        { label: "Passion Twist / Spring Twist",    price: "$250 – $350",  tid: 833244 },
+        { label: "Knotless Twist",                  price: "$250 – $600",  tid: 1798730 },
+        { label: "Kinky Twist",                      price: "$250 – $450", tid: 627443 },
+        { label: "Natural Hair Twist",               price: "$120 – $220", tid: 1531816 },
+        { label: "2 Strand Twist",                   price: "$100 – $200", tid: 1471018 },
       ],
     },
     {
@@ -287,8 +292,8 @@ export const business = {
       title: "Men's Services",
       type: "list",
       items: [
-        { label: "Cornrows",         price: "$50 – $300" },
-        { label: "Men's Box Braids", price: "$100 – $150" },
+        { label: "Cornrows",         price: "$50 – $300",  tid: 222434 },
+        { label: "Men's Box Braids", price: "$100 – $150", tid: 652287 },
       ],
     },
     {
@@ -296,13 +301,13 @@ export const business = {
       title: "Loc Services",
       type: "list",
       items: [
-        { label: "Loc Retwist",                price: "$60 – $150" },
-        { label: "Loc Double Strand Twist",    price: "$120 – $250" },
-        { label: "Interlocks",                 price: "$150 – $250" },
-        { label: "Dread Interlocks",           price: "$100 – $300" },
-        { label: "Crochet Locs / Braids",      price: "$100 – $350" },
-        { label: "Butterfly Locs / Faux Locs", price: "$200 – $300" },
-        { label: "Micro Loc Extensions",       price: "$500 – $1,500" },
+        { label: "Loc Retwist",                price: "$60 – $150",     tid: 757853 },
+        { label: "Loc Double Strand Twist",    price: "$120 – $250",    tid: 757858 },
+        { label: "Interlocks",                 price: "$150 – $250",    tid: 913535 },
+        { label: "Dread Interlocks",           price: "$100 – $300",    tid: 794995 },
+        { label: "Crochet Locs / Braids",      price: "$100 – $350",    tid: 222440 },
+        { label: "Butterfly Locs / Faux Locs", price: "$200 – $300",    tid: 222131 },
+        { label: "Micro Loc Extensions",       price: "$500 – $1,500",  tid: 1121444 },
       ],
     },
     {
@@ -310,7 +315,7 @@ export const business = {
       title: "Extensions & Weaves",
       type: "list",
       items: [
-        { label: "Sew-In", price: "$130 – $160" },
+        { label: "Sew-In", price: "$130 – $160", tid: 652289 },
       ],
     },
     {
@@ -318,10 +323,10 @@ export const business = {
       title: "Maintenance Services",
       type: "list",
       items: [
-        { label: "Touch Up",              price: "$100 – $500" },
-        { label: "Take Down Braids",      price: "$50 – $100" },
-        { label: "Take Down Faux Locs",   price: "$70 – $150" },
-        { label: "Early Appointment Fee", price: "$100" },
+        { label: "Touch Up",              price: "$100 – $500", tid: 1126463 },
+        { label: "Take Down Braids",      price: "$50 – $100",  tid: 222166 },
+        { label: "Take Down Faux Locs",   price: "$70 – $150",  tid: 554165 },
+        { label: "Early Appointment Fee", price: "$100",        tid: 1633274 },
       ],
     },
   ] as PricingCategory[],
@@ -524,4 +529,9 @@ export function formatPrice(service: Service): string {
 export function formatHours(day: DayHours): string {
   if (day.closed) return "Closed";
   return `${day.open} – ${day.close}`;
+}
+
+/** Deep-links straight to a specific style on the Trendit booking page */
+export function getBookingUrl(tid: number): string {
+  return `${business.bookingLink}?services=${tid}`;
 }

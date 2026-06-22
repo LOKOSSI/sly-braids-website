@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BookButton from "@/components/BookButton";
-import { business, type PricingCategory } from "@/data/business";
+import { business, getBookingUrl, type PricingCategory } from "@/data/business";
 
 export const metadata: Metadata = {
   title: "Services & Pricing",
@@ -144,14 +144,24 @@ function PricingCategoryBlock({ category }: { category: PricingCategory }) {
             </div>
             <div className="divide-y divide-brand-gold/10">
               {category.rows.map((row, idx) => (
-                <PriceRowLink key={row.length} alt={idx % 2 === 1}>
+                <div
+                  key={row.length}
+                  className={`flex items-center ${idx % 2 === 1 ? "bg-brand-gold-pale/40" : "bg-white"}`}
+                >
                   <div className="flex-1 px-4 py-3 font-medium text-ink whitespace-nowrap">{row.length}</div>
                   {row.prices.map((price, i) => (
-                    <div key={i} className="w-20 sm:w-24 px-2 py-3 text-center text-brand-purple font-semibold">
+                    <a
+                      key={i}
+                      href={getBookingUrl(row.tids[i])}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-20 sm:w-24 px-2 py-3 text-center text-brand-purple font-semibold hover:bg-brand-gold-pale hover:underline transition-colors"
+                    >
                       ${price}
-                    </div>
+                    </a>
                   ))}
-                </PriceRowLink>
+                  <div className="w-8" aria-hidden="true" />
+                </div>
               ))}
             </div>
           </div>
@@ -167,7 +177,7 @@ function PricingCategoryBlock({ category }: { category: PricingCategory }) {
           </div>
           <div className="divide-y divide-brand-gold/10">
             {category.rows.map((row, idx) => (
-              <PriceRowLink key={row.length} alt={idx % 2 === 1}>
+              <PriceRowLink key={row.length} tid={row.tid} alt={idx % 2 === 1}>
                 <div className="flex-1 px-4 py-3 font-medium text-ink">{row.length}</div>
                 <div className="px-4 py-3 text-right text-brand-purple font-semibold whitespace-nowrap">
                   ${row.price}
@@ -181,7 +191,7 @@ function PricingCategoryBlock({ category }: { category: PricingCategory }) {
       {category.type === "list" && (
         <div className="rounded-2xl border border-brand-gold/20 overflow-hidden divide-y divide-brand-gold/10">
           {category.items.map((item, idx) => (
-            <PriceRowLink key={item.label} alt={idx % 2 === 1}>
+            <PriceRowLink key={item.label} tid={item.tid} alt={idx % 2 === 1}>
               <div className="flex-1 px-5 py-3 text-ink text-sm">{item.label}</div>
               <div className="px-5 py-3 text-brand-purple font-semibold text-sm whitespace-nowrap">
                 {item.price}
@@ -194,10 +204,10 @@ function PricingCategoryBlock({ category }: { category: PricingCategory }) {
   );
 }
 
-function PriceRowLink({ children, alt }: { children: React.ReactNode; alt: boolean }) {
+function PriceRowLink({ children, tid, alt }: { children: React.ReactNode; tid: number; alt: boolean }) {
   return (
     <a
-      href={business.bookingLink}
+      href={getBookingUrl(tid)}
       target="_blank"
       rel="noopener noreferrer"
       className={`flex items-center group transition-colors hover:bg-brand-gold-pale ${
