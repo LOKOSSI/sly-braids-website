@@ -132,71 +132,85 @@ function PricingCategoryBlock({ category }: { category: PricingCategory }) {
 
       {category.type === "size-table" && (
         <div className="overflow-x-auto rounded-2xl border border-brand-gold/20">
-          <table className="w-full text-sm">
-            <thead className="bg-brand-purple text-white">
-              <tr>
-                <th className="px-4 py-3 text-left font-semibold">Length</th>
-                {category.sizes.map((size) => (
-                  <th key={size} className="px-4 py-3 text-center font-semibold whitespace-nowrap">
-                    {size}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-brand-gold/10">
-              {category.rows.map((row, idx) => (
-                <tr key={row.length} className={idx % 2 === 0 ? "bg-white" : "bg-brand-gold-pale/40"}>
-                  <td className="px-4 py-3 font-medium text-ink whitespace-nowrap">{row.length}</td>
-                  {row.prices.map((price, i) => (
-                    <td key={i} className="px-4 py-3 text-center text-brand-purple font-semibold">
-                      ${price}
-                    </td>
-                  ))}
-                </tr>
+          <div className="min-w-[420px]">
+            <div className="flex bg-brand-purple text-white text-sm font-semibold">
+              <div className="flex-1 px-4 py-3">Length</div>
+              {category.sizes.map((size) => (
+                <div key={size} className="w-20 sm:w-24 px-2 py-3 text-center whitespace-nowrap">
+                  {size}
+                </div>
               ))}
-            </tbody>
-          </table>
+              <div className="w-8" aria-hidden="true" />
+            </div>
+            <div className="divide-y divide-brand-gold/10">
+              {category.rows.map((row, idx) => (
+                <PriceRowLink key={row.length} alt={idx % 2 === 1}>
+                  <div className="flex-1 px-4 py-3 font-medium text-ink whitespace-nowrap">{row.length}</div>
+                  {row.prices.map((price, i) => (
+                    <div key={i} className="w-20 sm:w-24 px-2 py-3 text-center text-brand-purple font-semibold">
+                      ${price}
+                    </div>
+                  ))}
+                </PriceRowLink>
+              ))}
+            </div>
+          </div>
         </div>
       )}
 
       {category.type === "simple-table" && (
-        <div className="overflow-x-auto rounded-2xl border border-brand-gold/20">
-          <table className="w-full text-sm">
-            <thead className="bg-brand-purple text-white">
-              <tr>
-                <th className="px-4 py-3 text-left font-semibold">Length</th>
-                <th className="px-4 py-3 text-right font-semibold">Price</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-brand-gold/10">
-              {category.rows.map((row, idx) => (
-                <tr key={row.length} className={idx % 2 === 0 ? "bg-white" : "bg-brand-gold-pale/40"}>
-                  <td className="px-4 py-3 font-medium text-ink">{row.length}</td>
-                  <td className="px-4 py-3 text-right text-brand-purple font-semibold">${row.price}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="rounded-2xl border border-brand-gold/20 overflow-hidden">
+          <div className="flex bg-brand-purple text-white text-sm font-semibold">
+            <div className="flex-1 px-4 py-3">Length</div>
+            <div className="px-4 py-3">Price</div>
+            <div className="w-8" aria-hidden="true" />
+          </div>
+          <div className="divide-y divide-brand-gold/10">
+            {category.rows.map((row, idx) => (
+              <PriceRowLink key={row.length} alt={idx % 2 === 1}>
+                <div className="flex-1 px-4 py-3 font-medium text-ink">{row.length}</div>
+                <div className="px-4 py-3 text-right text-brand-purple font-semibold whitespace-nowrap">
+                  ${row.price}
+                </div>
+              </PriceRowLink>
+            ))}
+          </div>
         </div>
       )}
 
       {category.type === "list" && (
-        <ul className="rounded-2xl border border-brand-gold/20 overflow-hidden divide-y divide-brand-gold/10">
+        <div className="rounded-2xl border border-brand-gold/20 overflow-hidden divide-y divide-brand-gold/10">
           {category.items.map((item, idx) => (
-            <li
-              key={item.label}
-              className={`flex items-center justify-between gap-4 px-5 py-3 ${
-                idx % 2 === 0 ? "bg-white" : "bg-brand-gold-pale/40"
-              }`}
-            >
-              <span className="text-ink text-sm">{item.label}</span>
-              <span className="text-brand-purple font-semibold text-sm whitespace-nowrap">
+            <PriceRowLink key={item.label} alt={idx % 2 === 1}>
+              <div className="flex-1 px-5 py-3 text-ink text-sm">{item.label}</div>
+              <div className="px-5 py-3 text-brand-purple font-semibold text-sm whitespace-nowrap">
                 {item.price}
-              </span>
-            </li>
+              </div>
+            </PriceRowLink>
           ))}
-        </ul>
+        </div>
       )}
     </div>
+  );
+}
+
+function PriceRowLink({ children, alt }: { children: React.ReactNode; alt: boolean }) {
+  return (
+    <a
+      href={business.bookingLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`flex items-center group transition-colors hover:bg-brand-gold-pale ${
+        alt ? "bg-brand-gold-pale/40" : "bg-white"
+      }`}
+    >
+      {children}
+      <svg
+        className="w-4 h-4 mx-3 text-brand-gold/0 group-hover:text-brand-gold transition-colors flex-shrink-0"
+        fill="none" stroke="currentColor" viewBox="0 0 24 24"
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+      </svg>
+    </a>
   );
 }
