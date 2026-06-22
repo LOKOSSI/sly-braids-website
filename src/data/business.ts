@@ -53,6 +53,37 @@ export type Testimonial = {
   style?: string;   // hair style they got
 };
 
+// Full detailed pricing menu (used on the Services page).
+// "size-table" — price varies by braid size (columns) and length (rows)
+// "simple-table" — price varies by length only
+// "list" — flat list of label + price/price range
+export type PricingSizeTable = {
+  id: string;
+  title: string;
+  note?: string;
+  type: "size-table";
+  sizes: string[];
+  rows: { length: string; prices: number[] }[];
+};
+
+export type PricingSimpleTable = {
+  id: string;
+  title: string;
+  note?: string;
+  type: "simple-table";
+  rows: { length: string; price: number }[];
+};
+
+export type PricingList = {
+  id: string;
+  title: string;
+  note?: string;
+  type: "list";
+  items: { label: string; price: string }[];
+};
+
+export type PricingCategory = PricingSizeTable | PricingSimpleTable | PricingList;
+
 // ─── Contact & Links ──────────────────────────────────────────────────────────
 
 export const business = {
@@ -95,71 +126,51 @@ export const business = {
   },
   hoursNote: "Last appointment accepted at 5:00 PM. Early appointments (before 10:00 AM) available for an additional $100.",
 
-  // ─── Services ─────────────────────────────────────────────────────────────
+  // ─── Services (homepage "Popular Services" preview) ────────────────────────
   // Price is in USD. priceFrom is minimum; priceTo is maximum (if range applies).
-  // Update prices, descriptions, and duration to match your actual menu.
+  // Full detailed menu with sizes/lengths lives in `pricingMenu` below.
   services: [
     {
-      id: "knotless-medium",
-      name: "Knotless Braids — Medium",
+      id: "knotless-braids",
+      name: "Knotless Braids",
       description:
-        "Our most popular style. Lightweight, natural-looking knotless box braids with no tension at the root.",
-      priceFrom: 180,
-      priceTo: 220,
-      duration: "4–6 hours",
-      category: "Knotless Braids",
-      featured: true,
-    },
-    {
-      id: "knotless-small",
-      name: "Knotless Braids — Small",
-      description:
-        "Fine, detailed knotless braids for a sleek and elegant look. More length retention and less scalp tension.",
-      priceFrom: 220,
-      priceTo: 280,
-      duration: "6–8 hours",
-      category: "Knotless Braids",
-      featured: true,
-    },
-    {
-      id: "knotless-large",
-      name: "Knotless Braids — Large",
-      description:
-        "Bold and beautiful jumbo knotless braids. Fast install, statement look.",
-      priceFrom: 150,
-      priceTo: 180,
-      duration: "3–4 hours",
-      category: "Knotless Braids",
-    },
-    {
-      id: "box-braids-medium",
-      name: "Box Braids — Medium",
-      description:
-        "Classic box braids — a timeless protective style that lasts 6–8 weeks.",
-      priceFrom: 160,
-      priceTo: 200,
-      duration: "4–6 hours",
-      category: "Box Braids",
-      featured: true,
-    },
-    {
-      id: "box-braids-small",
-      name: "Box Braids — Small",
-      description:
-        "Micro box braids for maximum length and style versatility.",
+        "Our most popular style. Lightweight, natural-looking knotless braids with no tension at the root. Hair included.",
       priceFrom: 200,
-      priceTo: 250,
-      duration: "6–8 hours",
-      category: "Box Braids",
+      priceTo: 360,
+      duration: "4–8 hours",
+      category: "Knotless Braids",
+      featured: true,
     },
     {
-      id: "box-braids-large",
-      name: "Box Braids — Large",
+      id: "boho-knotless-braids",
+      name: "Boho Knotless Braids",
       description:
-        "Chunky box braids — quick install and bold style statement.",
-      priceFrom: 130,
-      priceTo: 160,
-      duration: "3–4 hours",
+        "Knotless braids finished with soft curly ends for an effortless, bohemian look. Client provides curly human hair.",
+      priceFrom: 220,
+      priceTo: 450,
+      duration: "5–9 hours",
+      category: "Knotless Braids",
+      featured: true,
+    },
+    {
+      id: "box-braids",
+      name: "Box Braids",
+      description:
+        "Classic box braids — a timeless protective style that lasts 6–8 weeks. Hair included.",
+      priceFrom: 220,
+      priceTo: 300,
+      duration: "4–6 hours",
+      category: "Box Braids",
+      featured: true,
+    },
+    {
+      id: "small-box-braids",
+      name: "Small Box Braids",
+      description:
+        "Fine, detailed box braids for maximum length retention and style versatility. Hair included.",
+      priceFrom: 270,
+      priceTo: 500,
+      duration: "6–9 hours",
       category: "Box Braids",
     },
     {
@@ -167,83 +178,161 @@ export const business = {
       name: "Senegalese Twists",
       description:
         "Silky, smooth Senegalese twists that give a sophisticated, polished finish.",
-      priceFrom: 160,
-      priceTo: 210,
+      priceFrom: 250,
+      priceTo: 350,
       duration: "4–6 hours",
       category: "Twists",
       featured: true,
     },
     {
-      id: "passion-twists",
-      name: "Passion Twists",
+      id: "passion-spring-twists",
+      name: "Passion / Spring Twists",
       description:
-        "Bohemian passion twists with a textured, natural curl pattern at the ends.",
-      priceFrom: 150,
-      priceTo: 190,
-      duration: "4–5 hours",
+        "Bohemian twists with a textured, natural curl pattern at the ends.",
+      priceFrom: 250,
+      priceTo: 350,
+      duration: "4–6 hours",
       category: "Twists",
     },
     {
-      id: "spring-twists",
-      name: "Spring Twists",
+      id: "cornrows",
+      name: "Cornrows",
       description:
-        "Lightweight, fluffy spring twists that look like natural locs in progress.",
-      priceFrom: 140,
-      priceTo: 180,
-      duration: "3–5 hours",
-      category: "Twists",
+        "Classic to custom cornrow patterns — clean, neat, and long-lasting.",
+      priceFrom: 50,
+      priceTo: 300,
+      duration: "1–3 hours",
+      category: "Cornrows",
     },
     {
       id: "faux-locs",
-      name: "Faux Locs",
+      name: "Butterfly / Faux Locs",
       description:
         "Beautiful distressed or soft faux locs for a bohemian, earthy look.",
-      priceFrom: 180,
-      priceTo: 260,
+      priceFrom: 200,
+      priceTo: 300,
       duration: "5–8 hours",
       category: "Locs",
     },
-    {
-      id: "cornrows-simple",
-      name: "Cornrows — Straight Back",
-      description:
-        "Classic straight-back cornrows. Clean, neat, and long-lasting.",
-      priceFrom: 60,
-      priceTo: 100,
-      duration: "1–2 hours",
-      category: "Cornrows",
-    },
-    {
-      id: "cornrows-design",
-      name: "Cornrows with Design",
-      description:
-        "Custom cornrow patterns and designs — curves, zigzags, and more.",
-      priceFrom: 100,
-      priceTo: 160,
-      duration: "2–3 hours",
-      category: "Cornrows",
-    },
-    {
-      id: "feed-in-braids",
-      name: "Feed-In Braids",
-      description:
-        "Natural-looking cornrows using the feed-in technique — no bulk at roots.",
-      priceFrom: 80,
-      priceTo: 150,
-      duration: "2–3 hours",
-      category: "Cornrows",
-    },
-    {
-      id: "goddess-braids",
-      name: "Goddess Braids",
-      description:
-        "Thick, elegant goddess braids styled in intricate updos or flowing patterns.",
-      priceFrom: 120,
-      priceTo: 180,
-      duration: "2–4 hours",
-      category: "Natural Styles",
-    },
   ] as Service[],
+
+  // ─── Full Pricing Menu (Services page) ─────────────────────────────────────
+  pricingMenu: [
+    {
+      id: "knotless-braids",
+      title: "Knotless Braids",
+      note: "Hair Included",
+      type: "size-table",
+      sizes: ["Medium", "Smedium", "Small"],
+      rows: [
+        { length: "Shoulder Length", prices: [200, 230, 260] },
+        { length: "Mid Back",        prices: [220, 250, 280] },
+        { length: "Waist Length",    prices: [250, 280, 310] },
+        { length: "Butt Length",     prices: [300, 310, 360] },
+      ],
+    },
+    {
+      id: "boho-knotless-braids",
+      title: "Boho Knotless Braids",
+      note: "Curly Human Hair Provided By Client",
+      type: "size-table",
+      sizes: ["Medium", "Smedium", "Small"],
+      rows: [
+        { length: "Shoulder Length (Light)", prices: [220, 220, 220] },
+        { length: "Shoulder Length (Full)",  prices: [250, 250, 250] },
+        { length: "Mid Back",                prices: [270, 300, 330] },
+        { length: "Waist Length",            prices: [300, 330, 360] },
+        { length: "Butt Length",             prices: [350, 380, 450] },
+      ],
+    },
+    {
+      id: "box-braids",
+      title: "Box Braids",
+      note: "Hair Included",
+      type: "simple-table",
+      rows: [
+        { length: "Mid Back",     price: 220 },
+        { length: "Waist Length", price: 250 },
+        { length: "Butt Length",  price: 300 },
+      ],
+    },
+    {
+      id: "small-box-braids",
+      title: "Small Box Braids",
+      note: "Hair Included",
+      type: "simple-table",
+      rows: [
+        { length: "Mid Back",     price: 270 },
+        { length: "Waist Length", price: 350 },
+        { length: "Butt Length",  price: 500 },
+      ],
+    },
+    {
+      id: "twist-styles",
+      title: "Twist Styles",
+      type: "list",
+      items: [
+        { label: "Senegalese Twist (Mid Back)",     price: "$250" },
+        { label: "Senegalese Twist (Waist Length)", price: "$300" },
+        { label: "Senegalese Twist (Butt Length)",  price: "$350" },
+        { label: "Passion Twist / Spring Twist",    price: "$250 – $350" },
+        { label: "Knotless Twist",                  price: "$250 – $600" },
+        { label: "Kinky Twist",                      price: "$250 – $450" },
+        { label: "Natural Hair Twist",               price: "$120 – $220" },
+        { label: "2 Strand Twist",                   price: "$100 – $200" },
+      ],
+    },
+    {
+      id: "mens-services",
+      title: "Men's Services",
+      type: "list",
+      items: [
+        { label: "Cornrows",         price: "$50 – $300" },
+        { label: "Men's Box Braids", price: "$100 – $150" },
+      ],
+    },
+    {
+      id: "loc-services",
+      title: "Loc Services",
+      type: "list",
+      items: [
+        { label: "Loc Retwist",                price: "$60 – $150" },
+        { label: "Loc Double Strand Twist",    price: "$120 – $250" },
+        { label: "Interlocks",                 price: "$150 – $250" },
+        { label: "Dread Interlocks",           price: "$100 – $300" },
+        { label: "Crochet Locs / Braids",      price: "$100 – $350" },
+        { label: "Butterfly Locs / Faux Locs", price: "$200 – $300" },
+        { label: "Micro Loc Extensions",       price: "$500 – $1,500" },
+      ],
+    },
+    {
+      id: "extensions-weaves",
+      title: "Extensions & Weaves",
+      type: "list",
+      items: [
+        { label: "Sew-In", price: "$130 – $160" },
+      ],
+    },
+    {
+      id: "maintenance-services",
+      title: "Maintenance Services",
+      type: "list",
+      items: [
+        { label: "Touch Up",              price: "$100 – $500" },
+        { label: "Take Down Braids",      price: "$50 – $100" },
+        { label: "Take Down Faux Locs",   price: "$70 – $150" },
+        { label: "Early Appointment Fee", price: "$100" },
+      ],
+    },
+  ] as PricingCategory[],
+
+  importantInfo: [
+    "Hair included for Knotless Braids and most Box Braid styles.",
+    "Curly human hair required for Boho Knotless styles.",
+    "Color mixing may require additional charges.",
+    "A deposit is required to secure your appointment.",
+    "Early morning appointments available upon request for an additional $100.",
+  ],
 
   // ─── Gallery ──────────────────────────────────────────────────────────────
   gallery: [
@@ -413,13 +502,6 @@ export const business = {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-/** Returns services filtered by category */
-export function getServicesByCategory(category: ServiceCategory): Service[] {
-  return (business.services as readonly Service[]).filter(
-    (s) => s.category === category
-  );
-}
-
 /** Returns only featured services (for homepage preview) */
 export function getFeaturedServices(): Service[] {
   return (business.services as readonly Service[]).filter((s) => s.featured);
@@ -436,12 +518,6 @@ export function formatPrice(service: Service): string {
     return `$${service.priceFrom}`;
   }
   return `$${service.priceFrom}–$${service.priceTo}`;
-}
-
-/** Returns all unique service categories from the menu */
-export function getServiceCategories(): ServiceCategory[] {
-  const cats = (business.services as readonly Service[]).map((s) => s.category);
-  return Array.from(new Set(cats));
 }
 
 /** Formats a day's hours for display */
