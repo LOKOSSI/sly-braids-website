@@ -107,7 +107,7 @@ export const business = {
   email: "booking@slybraidsexpert.com",
 
   // ── Booking & Business Profile ────────────────────────────────────────────
-  bookingLink: "https://trenditapp.com/booking/Sly-Braids-A00000629",
+  bookingLink: "https://beautybizportal.com/book?token=68421d3e-5ca5-475a-8aaf-2d72d16b0d41",
   googleBusinessLink: "https://share.google/Q9YDsjPsMPnlhQv4W",
 
   // ── Social Media ─────────────────────────────────────────────────────────
@@ -531,7 +531,7 @@ export function formatHours(day: DayHours): string {
   return `${day.open} – ${day.close}`;
 }
 
-/** Deep-links straight to a specific style on the Trendit booking page */
-export function getBookingUrl(tid: number): string {
-  return `${business.bookingLink}?services=${tid}`;
+/** Returns the booking URL. All styles link to the main booking page. */
+export function getBookingUrl(): string {
+  return business.bookingLink;
 }

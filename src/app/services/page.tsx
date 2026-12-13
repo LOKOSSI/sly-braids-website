@@ -152,7 +152,7 @@ function PricingCategoryBlock({ category }: { category: PricingCategory }) {
                   {row.prices.map((price, i) => (
                     <a
                       key={i}
-                      href={getBookingUrl(row.tids[i])}
+                      href={getBookingUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-20 sm:w-24 px-2 py-3 text-center text-brand-purple font-semibold hover:bg-brand-gold-pale hover:underline transition-colors"
@@ -177,7 +177,7 @@ function PricingCategoryBlock({ category }: { category: PricingCategory }) {
           </div>
           <div className="divide-y divide-brand-gold/10">
             {category.rows.map((row, idx) => (
-              <PriceRowLink key={row.length} tid={row.tid} alt={idx % 2 === 1}>
+              <PriceRowLink key={row.length} alt={idx % 2 === 1}>
                 <div className="flex-1 px-4 py-3 font-medium text-ink">{row.length}</div>
                 <div className="px-4 py-3 text-right text-brand-purple font-semibold whitespace-nowrap">
                   ${row.price}
@@ -191,7 +191,7 @@ function PricingCategoryBlock({ category }: { category: PricingCategory }) {
       {category.type === "list" && (
         <div className="rounded-2xl border border-brand-gold/20 overflow-hidden divide-y divide-brand-gold/10">
           {category.items.map((item, idx) => (
-            <PriceRowLink key={item.label} tid={item.tid} alt={idx % 2 === 1}>
+            <PriceRowLink key={item.label} alt={idx % 2 === 1}>
               <div className="flex-1 px-5 py-3 text-ink text-sm">{item.label}</div>
               <div className="px-5 py-3 text-brand-purple font-semibold text-sm whitespace-nowrap">
                 {item.price}
@@ -204,10 +204,10 @@ function PricingCategoryBlock({ category }: { category: PricingCategory }) {
   );
 }
 
-function PriceRowLink({ children, tid, alt }: { children: React.ReactNode; tid: number; alt: boolean }) {
+function PriceRowLink({ children, alt }: { children: React.ReactNode; alt: boolean }) {
   return (
     <a
-      href={getBookingUrl(tid)}
+      href={getBookingUrl()}
       target="_blank"
       rel="noopener noreferrer"
       className={`flex items-center group transition-colors hover:bg-brand-gold-pale ${
